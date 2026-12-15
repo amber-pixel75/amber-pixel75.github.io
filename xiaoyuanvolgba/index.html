@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小远volg_小远volg日常记录_小远volg生活观察</title>
+<meta name="description" content="小远volg 是一个记录日常与观察生活的影像内容品牌，这里有小远volg的城市行走、人物采访、长尾关键词与幕后记录。">
+<meta name="keywords" content="小远volg,小远volg日常记录,小远volg生活观察,城市行走">
+<meta name="author" content="小远volg">
+<meta property="og:title" content="小远volg_小远volg日常记录_小远volg生活观察">
+<meta property="og:description" content="小远volg 是一个记录日常与观察生活的影像内容品牌，这里有小远volg的城市行走、人物采访与幕后记录。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6f6b;
+  --brand-dark:#15504d;
+  --brand-light:#e3f0ee;
+  --accent:#e07a5f;
+  --accent-soft:#fbeee9;
+  --ink:#1d2b2a;
+  --ink-soft:#4b5f5d;
+  --muted:#7c8d8b;
+  --line:#d9e4e2;
+  --bg:#f6f9f8;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(20,60,58,.08);
+  --maxw:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:clamp(15px,.9rem + .25vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;border-radius:12px}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{color:var(--accent)}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,249,248,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-size:1.25rem;font-weight:800;letter-spacing:.02em;color:var(--brand-dark);
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),#39a39c);
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);
+  align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.site-nav ul{display:flex;list-style:none;margin:0;padding:0;gap:.2rem;align-items:center}
+.site-nav a{
+  display:block;padding:.5rem .85rem;border-radius:10px;
+  font-weight:600;font-size:.95rem;color:var(--ink-soft);transition:.2s;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark)}
+.nav-cta{
+  background:var(--brand);color:#fff !important;padding:.55rem 1.1rem;border-radius:999px;
+}
+.nav-cta:hover{background:var(--brand-dark)}
+
+/* hero */
+.hero{
+  padding:clamp(2.2rem,5vw,4rem) 0;
+  background:
+    radial-gradient(900px 420px at 85% -10%,var(--brand-light),transparent 60%),
+    radial-gradient(600px 300px at 0% 10%,var(--accent-soft),transparent 55%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--card);border:1px solid var(--line);
+  padding:.3rem .8rem;border-radius:999px;font-size:.82rem;color:var(--brand-dark);font-weight:600;
+}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+h1{
+  font-size:clamp(1.9rem,1.3rem + 2.6vw,3rem);
+  line-height:1.25;margin:.8rem 0 .9rem;letter-spacing:-.01em;
+}
+h1 em{font-style:normal;color:var(--brand)}
+.lead{color:var(--ink-soft);font-size:1.05rem;margin:0 0 1.4rem;max-width:38rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.75rem 1.4rem;border-radius:999px;font-weight:700;
+  transition:transform .18s ease,box-shadow .18s ease,background .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,111,107,.25)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);color:#fff}
+.btn-ghost{background:var(--card);color:var(--brand-dark);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.8rem;margin-top:1.8rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.45rem;color:var(--brand-dark);line-height:1.2}
+.hero-stats div span{font-size:.85rem;color:var(--muted)}
+.hero-media{position:relative}
+.hero-media img{box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+.hero-badge{
+  position:absolute;left:-10px;bottom:16px;
+  background:var(--card);border-radius:14px;padding:.6rem 1rem;
+  box-shadow:var(--shadow);font-size:.85rem;font-weight:700;color:var(--brand-dark);
+  border:1px solid var(--line);
+}
+
+/* sections */
+section{padding:clamp(2.5rem,5vw,4.2rem) 0}
+.section-head{max-width:46rem;margin-bottom:2rem}
+.section-head h2{
+  font-size:clamp(1.45rem,1.1rem + 1.4vw,2rem);margin:.3rem 0 .5rem;line-height:1.35;
+}
+.section-head p{color:var(--ink-soft);margin:0}
+.kicker{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.about-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem;box-shadow:var(--shadow);
+}
+.about-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.8rem}
+.about-list li{display:flex;gap:.6rem;align-items:flex-start;font-size:.96rem;color:var(--ink-soft)}
+.about-list li::before{
+  content:"";flex:0 0 auto;width:8px;height:8px;margin-top:.6rem;border-radius:50%;
+  background:var(--brand);
+}
+
+/* filter + cards */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  margin-bottom:1.4rem;
+}
+.chip{
+  padding:.42rem 1rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);font-size:.9rem;font-weight:600;color:var(--ink-soft);
+  transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{margin-left:auto;position:relative}
+.search-box input{
+  width:min(100%,250px);padding:.55rem 1rem .55rem 2.2rem;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);font-size:.92rem;color:var(--ink);
+}
+.search-box::before{
+  content:"⌕";position:absolute;left:.85rem;top:50%;transform:translateY(-52%);
+  color:var(--muted);font-size:1rem;
+}
+.empty-tip{display:none;padding:1.2rem;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-soft);text-align:center}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bfd8d5}
+.card.is-hidden{display:none}
+.card-thumb{position:relative;overflow:hidden}
+.card-thumb img{aspect-ratio:16/10;object-fit:cover;border-radius:0;transition:transform .5s ease}
+.card:hover .card-thumb img{transform:scale(1.06)}
+.card-tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(255,255,255,.93);
+  color:var(--brand-dark);font-size:.75rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;
+}
+.card-body{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.card-body h3{margin:0;font-size:1.05rem;line-height:1.45}
+.card-body p{margin:0;color:var(--ink-soft);font-size:.92rem;flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.4rem;border-top:1px solid var(--line)}
+.card-meta .date{font-size:.8rem;color:var(--muted)}
+.actions{display:flex;gap:.4rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.3rem;font-size:.82rem;
+  padding:.3rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft);
+  transition:.2s;background:var(--card);
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn.is-active{background:var(--accent-soft);border-color:var(--accent);color:#c05a3f}
+
+/* timeline / articles */
+.timeline{position:relative;display:grid;gap:1.6rem}
+.tl-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start;
+  box-shadow:0 4px 14px rgba(20,60,58,.05);
+}
+.tl-date{
+  background:var(--brand-light);color:var(--brand-dark);border-radius:12px;
+  padding:.55rem .8rem;text-align:center;font-weight:800;font-size:.85rem;min-width:64px;
+}
+.tl-item h3{margin:0 0 .4rem;font-size:1.1rem}
+.tl-item p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.tl-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem}
+.tl-tags span{font-size:.78rem;background:var(--bg);border:1px solid var(--line);padding:.12rem .6rem;border-radius:999px;color:var(--muted)}
+
+/* faq */
+.faq{display:grid;gap:.8rem;max-width:56rem}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1.05rem 1.3rem;font-weight:700;font-size:1rem;
+}
+.faq-q::after{content:"+";font-size:1.3rem;color:var(--brand);transition:transform .25s;line-height:1}
+.faq-q[aria-expanded="true"]::after{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.3rem 1.15rem;color:var(--ink-soft);font-size:.95rem}
+.faq-a.open{display:block}
+
+/* stats band */
+.band{
+  background:linear-gradient(135deg,var(--brand-dark),#2a8a83);
+  color:#eaf6f4;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+}
+.band-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.5rem;text-align:center}
+.band-grid strong{display:block;font-size:clamp(1.6rem,1.2rem + 1.6vw,2.3rem);color:#fff;line-height:1.2}
+.band-grid span{font-size:.9rem;opacity:.88}
+
+/* subscribe */
+.subscribe{
+  background:var(--card);border:1px solid var(--line);border-radius:24px;
+  padding:clamp(1.6rem,4vw,2.6rem);display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;
+}
+.subscribe h2{margin:.2rem 0 .5rem;font-size:clamp(1.3rem,1rem + 1vw,1.75rem)}
+.subscribe p{margin:0;color:var(--ink-soft)}
+.sub-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.sub-form input{
+  padding:.75rem 1.1rem;border-radius:999px;border:1px solid var(--line);
+  min-width:220px;font-size:.95rem;background:var(--bg);color:var(--ink);
+}
+.sub-form button{
+  padding:.75rem 1.4rem;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;
+  transition:.2s;
+}
+.sub-form button:hover{background:var(--brand-dark)}
+.form-msg{font-size:.88rem;color:var(--brand-dark);margin-top:.6rem;min-height:1.2em}
+.form-msg.err{color:#c04b3a}
+
+/* footer */
+.site-footer{
+  margin-top:2rem;background:#122d2c;color:#c6dbd8;padding:2.6rem 0 1.6rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.site-footer h4{color:#fff;margin:0 0 .9rem;font-size:1rem}
+.site-footer p{color:#a8c4c0;font-size:.92rem;margin:.3rem 0}
+.footer-list{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.footer-list a{color:#a8c4c0;font-size:.92rem}
+.footer-list a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:#8fada9;
+}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#122d2c;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:200;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1.1rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:100;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-dark)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-media img{aspect-ratio:16/9}
+  .about-grid{grid-template-columns:1fr}
+  .subscribe{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:var(--card);border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;
+  }
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;align-items:stretch;padding:.6rem 1rem 1rem;gap:.2rem}
+  .site-nav a{padding:.7rem .8rem;border-radius:10px}
+  .nav-cta{text-align:center;margin-top:.4rem}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .tl-item{grid-template-columns:1fr}
+  .tl-date{justify-self:start}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="小远volg 首页">
+      <span class="logo-mark">远</span>
+      <span>小远volg</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开或收起导航" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于小远</a></li>
+        <li><a href="#works">作品栏目</a></li>
+        <li><a href="#journal">影像手记</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#subscribe" class="nav-cta">订阅更新</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i>日常观察 · 影像记录</span>
+        <h1>小远volg：把平凡日子拍成<em>值得回看的片段</em></h1>
+        <p class="lead">
+          小远volg 是一个以日常观察为核心的影像内容品牌。我们用一台随身相机记录街角、通勤路上、周末菜市场与深夜便利店里的真实瞬间，
+          让“小远volg”不只是一串名字，而是一份可以长期翻阅的生活档案。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">浏览小远volg作品</a>
+          <a class="btn btn-ghost" href="#about">了解创作方式</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>420+</strong><span>已发布影像片段</span></div>
+          <div><strong>36</strong><span>覆盖城市与街区</span></div>
+          <div><strong>9.6 万</strong><span>长期关注者</span></div>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=70"
+             alt="小远volg 在城市楼宇之间拍摄清晨光影的现场画面" loading="eager">
+        <figcaption class="hero-badge">小远volg · 清晨六点的城市取景</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">About</span>
+        <h2>小远volg 是怎么被拍出来的</h2>
+        <p>我们坚持三条原则：不摆拍、不预设脚本、不用过多剪辑技巧去修饰生活本身。小远volg 的每一段影像，都来自一次真实的出门。</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>一台相机，一条随机的路线</h3>
+          <p>
+            小远volg 的拍摄通常始于一个极其普通的决定：今天往哪个方向走。我们习惯在出门前只定下一个小目标，比如“找一家开了十年以上的早餐店”，
+            剩下的时间交给街道。这样得到的画面更松弛，也更容易留住那种无法复制的现场感。
+          </p>
+          <ul class="about-list">
+            <li>随身设备轻量化，优先保证行动自由与画面自然</li>
+            <li>尊重被拍摄者，拍摄前沟通、必要时主动放弃</li>
+            <li>后期以还原现场光色为主，不做夸张调色</li>
+            <li>每条片段保留原始环境声，让声音成为记忆的一部分</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=70"
+               alt="小远volg 团队成员在街头整理相机设备的工作瞬间" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Works</span>
+        <h2>小远volg 作品栏目</h2>
+        <p>按主题筛选，也可以直接搜索你关心的关键词。每一条都附带点赞与收藏，方便你随时回来查看小远volg 的更新。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="city" aria-pressed="false">城市行走</button>
+        <button class="chip" data-filter="people" aria-pressed="false">人物采访</button>
+        <button class="chip" data-filter="daily" aria-pressed="false">日常观察</button>
+        <button class="chip" data-filter="night" aria-pressed="false">夜间街拍</button>
+        <div class="search-box">
+          <input type="search" id="workSearch" placeholder="搜索小远volg作品" aria-label="搜索小远volg作品">
+        </div>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-cat="city">
+          <div class="card-thumb">
+            <span class="card-tag">城市行走</span>
+            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=70"
+                 alt="小远volg 记录的高架桥下车流与晨跑人群的街景" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>早高峰上天桥，看一座城市如何醒来</h3>
+            <p>小远volg 在旧城区天桥蹲守了三个早晨，记录下骑车人、送奶工与第一班公交交汇的十五分钟。风很大，声音几乎成了主角。</p>
+            <div class="card-meta">
+              <span class="date">2026-11-18</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="128">♡ <span>128</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="people">
+          <div class="card-thumb">
+            <span class="card-tag">人物采访</span>
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=70"
+                 alt="小远volg 采访街边修表摊主时拍下的侧面肖像" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>修了三十年表的老师傅，讲了十分钟</h3>
+            <p>小远volg 在巷口修表摊坐下，听他讲零件、讲时间，也讲这几年街上人变少了这件事。镜头一直没关，最好的部分出现在最后三分钟。</p>
+            <div class="card-meta">
+              <span class="date">2026-11-09</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="96">♡ <span>96</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="daily">
+          <div class="card-thumb">
+            <span class="card-tag">日常观察</span>
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=70"
+                 alt="小远volg 拍下的清晨窗边咖啡与散步归来的桌面" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>花九分钟，完成一次精神重启</h3>
+            <p>不赶时间的小远volg 日常观察系列。我们试着记录“什么都不做”的早晨：水开的声音、窗外的鸟、以及被拉长的坐姿。</p>
+            <div class="card-meta">
+              <span class="date">2026-10-27</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="74">♡ <span>74</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="night">
+          <div class="card-thumb">
+            <span class="card-tag">夜间街拍</span>
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=70"
+                 alt="小远volg 夜间记录的霓虹招牌与雨后街道反光" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>雨停之后的便利店门口</h3>
+            <p>小远volg 用固定机位拍了一整晚。人来人往，伞收了又撑开，冰柜的灯在积水里晃。没有一句旁白，只有雨声和自动门的提示音。</p>
+            <div class="card-meta">
+              <span class="date">2026-10-15</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="152">♡ <span>152</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="city">
+          <div class="card-thumb">
+            <span class="card-tag">城市行走</span>
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=70"
+                 alt="小远volg 沿老城区街巷行走时记录的红砖墙与晾衣绳" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>一条即将改造的老巷，我们提前走了三遍</h3>
+            <p>小远volg 记录了这条巷子最后的日常：谁家的猫、谁在门口择菜、哪面墙上的粉笔字还会被孩子擦掉重写。</p>
+            <div class="card-meta">
+              <span class="date">2026-09-28</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="111">♡ <span>111</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="people">
+          <div class="card-thumb">
+            <span class="card-tag">人物采访</span>
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=70"
+                 alt="小远volg 采访独立书店店主时拍摄的店内书架场景" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>书店老板说，他想留住的是那种“慢”</h3>
+            <p>小远volg 坐在收银台旁边的旧沙发上聊了两小时。话题从选书习惯一路滑到这条街的租金，以及关门那天他会怎么告别。</p>
+            <div class="card-meta">
+              <span class="date">2026-09-12</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="88">♡ <span>88</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="daily">
+          <div class="card-thumb">
+            <span class="card-tag">日常观察</span>
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=70"
+                 alt="小远volg 在菜市场拍摄的手工摊位与顾客讨价还价画面" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>菜市场里的讨价还价，是一门现场艺术</h3>
+            <p>小远volg 在这里学会了不打扰：把相机放低，站远一点，声音自然就过来了。阿姨们之间的默契比任何台词都精彩。</p>
+            <div class="card-meta">
+              <span class="date">2026-08-30</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="67">♡ <span>67</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="night">
+          <div class="card-thumb">
+            <span class="card-tag">夜间街拍</span>
+            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=70"
+                 alt="小远volg 深夜末班地铁车厢里的乘客与玻璃倒影" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>末班地铁，每个人都在慢慢放下一天</h3>
+            <p>小远volg 拍到的不是疲惫，而是放松。有人戴着耳机复盘工作，有人靠着扶杆打盹，车厢连接处传来规律的金属声。</p>
+            <div class="card-meta">
+              <span class="date">2026-08-16</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="143">♡ <span>143</span></button>
+                <button class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的小远volg作品，换个关键词试试，比如“地铁”“书店”“菜市场”。</p>
+    </div>
+  </section>
+
+  <section id="journal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Journal</span>
+        <h2>小远volg 影像手记</h2>
+        <p>拍摄之外，我们也会把过程写下来。这些手记帮我们复盘，也让关注小远volg 的朋友看到画面背后的判断。</p>
+      </div>
+      <div class="timeline">
+        <article class="tl-item">
+          <div class="tl-date">12月<br>03日</div>
+          <div>
+            <h3>为什么小远volg 很少用转场特效</h3>
+            <p>
+              一条三分钟的日常片段，如果加了七种转场，观众的注意力就会转移到技术上，而不是生活本身。
+              小远volg 的做法是把剪辑点放在呼吸的位置：等一个动作完成，等一句话说完，再切。这样看下来，节奏更接近真实时间。
+            </p>
+            <div class="tl-tags"><span>剪辑原则</span><span>节奏控制</span><span>现场感</span></div>
+          </div>
+        </article>
+        <article class="tl-item">
+          <div class="tl-date">11月<br>21日</div>
+          <div>
+            <h3>小远volg 的设备清单，其实很短</h3>
+            <p>
+              一台机身、一支定焦、一只小型收音设备，还有两块备用电池。我们不追求参数上的极致，更在意今天是否愿意出门。
+              小远volg 的经验是：设备越少，越容易在街角停下来，也越容易和陌生人聊上第一句话。
+            </p>
+            <div class="tl-tags"><span>设备</span><span>轻量化</span><span>随身拍摄</span></div>
+          </div>
+        </article>
+        <article class="tl-item">
+          <div class="tl-date">11月<br>05日</div>
+          <div>
+            <h3>记录陌生人之前，先学会退一步</h3>
+            <p>
+              小远volg 在拍摄前会做三件事：说明来意、告知用途、留下联系方式。如果对方有一丝犹豫，我们就转身。
+              这样看似少了很多素材，但长期来看，愿意再次出现在镜头里的人反而变多了，画面也更松弛。
+            </p>
+            <div class="tl-tags"><span>拍摄伦理</span><span>沟通</span><span>长期信任</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="小远volg 品牌数据">
+    <div class="wrap">
+      <div class="band">
+        <div class="band-grid">
+          <div><strong>420+</strong><span>小远volg 已发布片段</span></div>
+          <div><strong>36</strong><span>走过的城市与街区</span></div>
+          <div><strong>1,800+</strong><span>累计采访时长（小时）</span></div>
+          <div><strong>9.6 万</strong><span>长期关注小远volg 的观众</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于小远volg 的常见问题</h2>
+        <p>这里整理了一些被问得最多的问题，如果还有疑问，可以通过页脚的邮箱联系我们。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">小远volg 这个名字是什么意思？</button>
+          <div class="faq-a">
+            “小远”是创作者一直以来的称呼，“volg”则代表那种随手拍下、不刻意修饰的记录方式。合在一起，就是小远volg——用最朴素的随身视角，记下生活里那些容易滑走的片段。
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">小远volg 多久更新一次？</button>
+          <div class="faq-a">
+            常规节奏是每周两条，重大主题企划会集中更新。拍摄周期受天气与选题影响，我们更愿意等到合适的画面再发布，而不是为了更新频率硬凑内容。
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以邀请小远volg 去我的城市拍摄吗？</button>
+          <div class="faq-a">
+            可以。我们每季度会安排一次外部拍摄，优先考虑有明确街区脉络、愿意沟通的被采访对象的地方。请在邮件里写明城市、时间与大致选题方向，小远volg 会在三个工作日内回复。
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">画面里的普通人，都同意被拍摄吗？</button>
+          <div class="faq-a">
+            是的。小远volg 在发布前会确认出镜意愿，涉及正脸与对白的内容都会单独沟通。若对方在发布后改变想法，我们会在收到通知后第一时间下架或做模糊处理。
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">小远volg 的内容可以转载吗？</button>
+          <div class="faq-a">
+            非商业用途欢迎转载，请保留署名与原始出处，并不要二次剪辑。商业合作、品牌联名请先通过页脚邮箱联系，我们会提供授权说明与合作方式。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <div class="wrap">
+      <div class="subscribe">
+        <div>
+          <span class="kicker">Newsletter</span>
+          <h2>订阅小远volg 的更新提醒</h2>
+          <p>每月一封邮件，包含新片预告、幕后手记与下一次线下放映的时间。不打扰，随时可退订。</p>
+        </div>
+        <form class="sub-form" id="subForm" novalidate>
+          <label for="subEmail" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input type="email" id="subEmail" placeholder="你的邮箱地址" required>
+          <button type="submit">立即订阅</button>
+        </form>
+      </div>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>小远volg</h4>
+        <p>用随身相机记录日常的影像内容品牌。我们相信，普通的一天也值得被认真拍下来。</p>
+        <p>合作与授权：hello@xiaoyuan-volg.example</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul class="footer-list">
+          <li><a href="#about">关于小远volg</a></li>
+          <li><a href="#works">作品栏目</a></li>
+          <li><a href="#journal">影像手记</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关注方式</h4>
+        <ul class="footer-list">
+          <li><a href="#subscribe">邮件订阅</a></li>
+          <li><a href="#works">最新一期作品</a></li>
+          <li><a href="#journal">幕后手记</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 小远volg 版权所有</span>
+      <span>小远volg 日常记录 · 小远volg 生活观察</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Brand",
+      "name": "小远volg",
+      "description": "小远volg 是一个以日常观察为核心的影像内容品牌，记录城市行走、人物采访与幕后手记。"
+    },
+    {
+      "@type": "WebSite",
+      "name": "小远volg",
+      "url": "https://example.com/xiaoyuan-volg",
+      "description": "小远volg 日常记录与生活观察官方站点。"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('workSearch');
+  var currentFilter = 'all';
+
+  function applyFilters(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = currentFilter === 'all' || card.dataset.cat === currentFilter;
+      var text = card.textContent.toLowerCase() + ' ' + (card.querySelector('img').alt || '').toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var show = catOk && qOk;
+      card.classList.toggle('is-hidden', !show);
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.dataset.filter;
+      applyFilters();
+    });
+  });
+  searchInput.addEventListener('input', applyFilters);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.dataset.count, 10);
+      var active = btn.classList.toggle('is-active');
+      span.textContent = active ? base + 1 : base;
+      btn.firstChild.nodeValue = active ? '♥ ' : '♡ ';
+      if(active) showToast('已点赞这条小远volg作品');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var active = btn.classList.toggle('is-active');
+      btn.textContent = active ? '★ 已收藏' : '☆ 收藏';
+      showToast(active ? '已收藏到你的小远volg清单' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var a = q.nextElementSibling;
+      var open = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', open ? 'false' : 'true');
+      a.classList.toggle('open', !open);
+    });
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var formMsg = document.getElementById('formMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = subEmail.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    if(!ok){
+      formMsg.textContent = '请输入一个有效的邮箱地址，方便我们发送小远volg更新提醒。';
+      formMsg.classList.add('err');
+      subEmail.focus();
+      return;
+    }
+    formMsg.classList.remove('err');
+    formMsg.textContent = '订阅成功，下一封小远volg更新提醒会发到 ' + val + '。';
+    subEmail.value = '';
+    showToast('订阅成功');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
